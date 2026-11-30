@@ -14,22 +14,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (Pinned Version) -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             brokenwhite: '#F7F9FC',
-            navy: {
-              800: '#102A43',
-              900: '#0A192F',
-            },
+            navy: { 800: '#102A43', 900: '#0A192F' },
           },
         },
       },
@@ -37,7 +32,6 @@
   </script>
 
   <style>
-    /* Latar broken white dengan aksen gradien biru lembut */
     body {
       background-color: #F7F9FC;
       background-image:
@@ -46,7 +40,6 @@
       min-height: 100vh;
     }
 
-    /* Watermark halus identitas sekolah di latar belakang */
     .watermark-bg {
       position: fixed;
       inset: 0;
@@ -59,16 +52,9 @@
       overflow: hidden;
     }
 
-    /* Animasi masuk toast notification di kanan atas */
     @keyframes slideInRight {
-      from {
-        transform: translateX(110%);
-        opacity: 0;
-      }
-      to {
-        transform: translateX(0);
-        opacity: 1;
-      }
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
     }
 
     .toast-enter {
@@ -86,17 +72,16 @@
     </div>
   </div>
 
-  <!-- Container Toast Notification (Kanan Atas, Non-blocking) -->
+  <!-- Container Toast Notification -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Header Utama Portal dengan Gradien Biru Muda ke Biru Tua -->
+  <!-- Header Utama Portal -->
   <header class="relative z-10 bg-gradient-to-r from-sky-600 via-blue-700 to-slate-900 text-white shadow-lg border-b border-blue-400/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 
         <!-- Identitas Sekolah & Dinas -->
         <div class="flex items-center gap-3.5 sm:gap-4">
-          <!-- Emblem Jaya Raya (Paling Kiri dengan Box) -->
           <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center shrink-0">
             <img
               src="https://drive.google.com/thumbnail?id=1LuNk7b7Yx0RNAelJOUYEGudaDHPi0Zby&sz=w256"
@@ -106,7 +91,6 @@
             />
           </div>
 
-          <!-- Logo SD Negeri Kapuk 01 (Sebelah Kanan Logo DKI dengan Box) -->
           <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center shrink-0">
             <img
               src="https://drive.google.com/thumbnail?id=1RLtSahDI8fZunGk7ckE_YznaAVGlQShh&sz=w256"
@@ -116,7 +100,6 @@
             />
           </div>
 
-          <!-- Teks Identitas Resmi -->
           <div class="min-w-0">
             <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sky-200">
               SEKOLAH DASAR NEGERI KAPUK 01
@@ -130,7 +113,7 @@
           </div>
         </div>
 
-        <!-- Status Waktu & Status Autentikasi -->
+        <!-- Status Waktu & Autentikasi -->
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5">
           <div class="flex items-center gap-2">
             <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -139,7 +122,6 @@
 
           <div class="h-4 w-px bg-white/20 hidden sm:block"></div>
 
-          <!-- Info Sesi Pengguna Aktif -->
           <div class="flex items-center gap-2.5">
             <div class="text-right">
               <p id="active-user-name" class="text-xs font-bold text-white leading-tight">Akses Publik (Terbatas)</p>
@@ -162,360 +144,22 @@
     </div>
   </header>
 
-  <!-- Konten Utama Portal: Layout 2 Kolom (Kiri Utama 8 Kolom, Kanan Sidebar Auth 4 Kolom) -->
+  <!-- Konten Utama Portal -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- ========================================================= -->
-      <!-- KOLOM KIRI (LEBIH BESAR - 8 KOLOM): STATISTIK, MODUL & SOP -->
-      <!-- ========================================================= -->
+      <!-- KOLOM KIRI (8 KOLOM) -->
       <div class="lg:col-span-8 space-y-6">
 
-        <!-- 1. Baris Kartu Statistik Utama -->
+        <!-- 1. Kartu Statistik Utama (Dirender Dinamis) -->
         <section aria-label="Statistik Administrasi Sekolah">
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-
-            <!-- Kartu Statistik 1: Jumlah GTK Aktif -->
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 border border-emerald-200/70 shadow-sm hover:shadow-md transition-shadow">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">GTK Aktif</p>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <h2 id="stat-gtk" class="text-2xl font-extrabold text-slate-900">—</h2>
-                    <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Pegawai</span>
-                  </div>
-                  <p class="text-[11px] font-semibold text-emerald-700 mt-1 whitespace-nowrap">Guru &amp; Tendik</p>
-                </div>
-                <div class="p-2 rounded-xl bg-emerald-50 text-emerald-700 shrink-0">
-                  <i data-lucide="id-card" class="w-4 h-4"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kartu Statistik 2: Jumlah Siswa Aktif -->
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 border border-blue-200/70 shadow-sm hover:shadow-md transition-shadow">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Siswa Aktif</p>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <h2 id="stat-siswa" class="text-2xl font-extrabold text-slate-900">—</h2>
-                    <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Murid</span>
-                  </div>
-                  <p class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Data Per : <span id="stat-date-siswa" class="font-semibold text-blue-700"></span></p>
-                </div>
-                <div class="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0">
-                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kartu Statistik 3: Jumlah Surat Masuk -->
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 border border-rose-200/70 shadow-sm hover:shadow-md transition-shadow">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Surat Masuk</p>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <h2 id="stat-surat-masuk" class="text-2xl font-extrabold text-slate-900">—</h2>
-                    <span class="text-[11px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">Agenda</span>
-                  </div>
-                  <p class="text-[11px] font-semibold text-rose-700 mt-1 whitespace-nowrap">Surat Umum &amp; SK</p>
-                </div>
-                <div class="p-2 rounded-xl bg-rose-50 text-rose-700 shrink-0">
-                  <i data-lucide="inbox" class="w-4 h-4"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Kartu Statistik 4: Jumlah Surat Keluar -->
-            <div class="bg-white/95 backdrop-blur rounded-2xl p-4 border border-indigo-200/70 shadow-sm hover:shadow-md transition-shadow">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Surat Keluar</p>
-                  <div class="flex items-baseline gap-1.5 mt-1">
-                    <h2 id="stat-surat-keluar" class="text-2xl font-extrabold text-slate-900">—</h2>
-                    <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full">Agenda</span>
-                  </div>
-                  <p class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Data Per : <span id="stat-date-surat-keluar" class="font-semibold text-indigo-700"></span></p>
-                </div>
-                <div class="p-2 rounded-xl bg-indigo-50 text-indigo-700 shrink-0">
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
         </section>
 
-        <!-- 2. Kelompok Modul Aplikasi Utama (5 Aplikasi Terintegrasi) -->
-        <section aria-label="Daftar Aplikasi Sekolah" class="space-y-5">
+        <!-- 2. Kelompok Modul Aplikasi Utama (Dirender Dinamis) -->
+        <section id="module-groups-container" aria-label="Daftar Aplikasi Sekolah" class="space-y-5"></section>
 
-          <!-- Kelompok A: Kesiswaan & Kepegawaian -->
-          <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-sky-500 to-blue-800"></span>
-                <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Kepegawaian &amp; Kesiswaan</h2>
-                  <p class="text-xs text-slate-500">Database induk peserta didik, mutasi, serta guru &amp; tenaga kependidikan</p>
-                </div>
-              </div>
-              <span id="badge-role-1" class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                Terkunci (Login Diperlukan)
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-              <!-- Aplikasi 1: Data Kesiswaan -->
-              <a
-                id="card-kesiswaan"
-                data-module="kesiswaan"
-                href="https://sdnkapuk01.github.io/kesiswaan/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Data Kesiswaan', 'kesiswaan', 'https://sdnkapuk01.github.io/kesiswaan/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-blue-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-sky-50/80 hover:border-blue-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 opacity-50 pointer-events-none grayscale select-none"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-700 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="users" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-800 transition-colors">
-                        Data Kesiswaan
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-700 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Kelola biodata murid per rombel, surat mutasi masuk/keluar, serta pemindahan siswa ke tab PD_KELUAR.
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                  <span class="lock-status inline-flex items-center gap-1 text-slate-500 font-medium">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Terkunci sebelum login
-                  </span>
-                  <span class="font-semibold text-slate-700 group-hover:text-blue-700">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-              <!-- Aplikasi 2: Data Kepegawaian -->
-              <a
-                id="card-kepegawaian"
-                data-module="kepegawaian"
-                href="https://sdnkapuk01.github.io/kepegawaian/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Data Kepegawaian', 'kepegawaian', 'https://sdnkapuk01.github.io/kepegawaian/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-emerald-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-emerald-50/80 hover:border-emerald-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 opacity-50 pointer-events-none grayscale select-none"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="briefcase" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
-                        Data Kepegawaian
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Administrasi GTK, cetak Surat Tugas guru &amp; tendik, serta penyusunan DUK format Folio (21 &times; 33 cm).
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                  <span class="lock-status inline-flex items-center gap-1 text-slate-500 font-medium">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Terkunci sebelum login
-                  </span>
-                  <span class="font-semibold text-slate-700 group-hover:text-emerald-700">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-            </div>
-          </div>
-
-          <!-- Kelompok B: Persuratan -->
-          <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-rose-500 to-slate-800"></span>
-                <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Persuratan</h2>
-                  <p class="text-xs text-slate-500">Buku agenda surat masuk dan agenda surat keluar sekolah</p>
-                </div>
-              </div>
-              <span id="badge-role-2" class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                Terkunci (Login Diperlukan)
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-              <!-- Aplikasi 3: Agenda Surat Masuk -->
-              <a
-                id="card-surat-masuk"
-                data-module="surat-masuk"
-                href="https://sdnkapuk01.github.io/surat-masuk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Agenda Surat Masuk', 'surat-masuk', 'https://sdnkapuk01.github.io/surat-masuk/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-rose-200/80 bg-gradient-to-br from-rose-50/70 via-white to-slate-100/70 hover:border-rose-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 opacity-50 pointer-events-none grayscale select-none"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-600 to-slate-800 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="inbox" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-rose-700 transition-colors">
-                        Agenda Surat Masuk
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-rose-600 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Registrasi Surat Masuk, SK, dan Peraturan beserta disposisi dan arsip digital dokumen masuk.
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                  <span class="lock-status inline-flex items-center gap-1 text-slate-500 font-medium">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Terkunci sebelum login
-                  </span>
-                  <span class="font-semibold text-slate-700 group-hover:text-rose-700">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-              <!-- Aplikasi 4: Agenda Surat Keluar -->
-              <a
-                id="card-surat-keluar"
-                data-module="surat-keluar"
-                href="https://sdnkapuk01.github.io/surat-keluar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Agenda Surat Keluar', 'surat-keluar', 'https://sdnkapuk01.github.io/surat-keluar/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-indigo-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-blue-100/60 hover:border-blue-800 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 opacity-50 pointer-events-none grayscale select-none"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-800 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="send" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-900 transition-colors">
-                        Agenda Surat Keluar
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-800 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Registrasi Surat Tugas, Surat Umum (mutasi murid), dan penomoran resmi surat keluar sekolah.
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs">
-                  <span class="lock-status inline-flex items-center gap-1 text-slate-500 font-medium">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Terkunci sebelum login
-                  </span>
-                  <span class="font-semibold text-slate-700 group-hover:text-blue-900">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-            </div>
-          </div>
-
-          <!-- Kelompok C: Generator Soal -->
-          <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-amber-500 to-blue-800"></span>
-                <div>
-                  <h2 class="text-base sm:text-lg font-bold text-slate-900">Generator Soal</h2>
-                  <p class="text-xs text-slate-500">Perangkat penyusunan naskah Ulangan Harian dan Asesmen Sumatif sekolah</p>
-                </div>
-              </div>
-              <span id="badge-role-3" class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                Terbuka Publik
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-              <!-- Aplikasi 5: Generator Soal UH (SELALU AKTIF SEBELUM LOGIN) -->
-              <a
-                id="card-generator-soal"
-                data-module="generator-soal"
-                href="https://sdnkapuk01.github.io/generator-soal/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Generator Soal UH', 'generator-soal', 'https://sdnkapuk01.github.io/generator-soal/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-sky-50/80 hover:border-amber-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600 to-blue-800 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="file-text" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
-                        Generator Soal UH
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-amber-700 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Penyusunan naskah Ulangan Harian dan Tugas Kelas sesuai Kelas, Matpel, dan CP pada kertas Folio.
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-amber-200/70 flex items-center justify-between text-xs">
-                  <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-                    <i data-lucide="unlock" class="w-3.5 h-3.5"></i> Bebas Akses
-                  </span>
-                  <span class="font-semibold text-amber-800 group-hover:text-amber-900">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-              <!-- Aplikasi 6: Generator Soal Sumatif (SELALU AKTIF SEBELUM LOGIN) -->
-              <a
-                id="card-generator-soal-sumatif"
-                data-module="generator-soal-sumatif"
-                href="https://sdnkapuk01.github.io/generator-soal-assd/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="handleModuleLaunch(event, 'Generator Soal Sumatif', 'generator-soal-sumatif', 'https://sdnkapuk01.github.io/generator-soal-assd/')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border border-sky-300 bg-gradient-to-br from-sky-50/90 via-white to-amber-50/70 hover:border-sky-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-800 to-amber-600 text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-800 transition-colors">
-                        Generator Soal Sumatif
-                      </h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-700 shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                      Penyusunan naskah Asesmen Sumatif Sekolah Dasar (ASSD) terstruktur sesuai kisi-kisi pada kertas Folio.
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-4 pt-3 border-t border-sky-200/70 flex items-center justify-between text-xs">
-                  <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-                    <i data-lucide="unlock" class="w-3.5 h-3.5"></i> Bebas Akses
-                  </span>
-                  <span class="font-semibold text-blue-800 group-hover:text-blue-900">Buka Aplikasi &rarr;</span>
-                </div>
-              </a>
-
-            </div>
-          </div>
-
-        </section>
-
-        <!-- 3. Standar Operasional Administrasi -->
+        <!-- 3. Standar Operasional Administrasi (Dirender Dinamis) -->
         <section class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
@@ -524,57 +168,19 @@
             </div>
             <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">SOP Aktif</span>
           </div>
-
-          <div class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-              <p>
-                <strong class="text-slate-900">Mutasi Keluar Siswa :</strong> Data siswa mutasi dipindahkan ke tab <code class="text-blue-800 font-semibold">PD_KELUAR</code> melalui konfirmasi eksplisit, untuk diinput / dicocokkan dengan DAPODIK.
-              </p>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-              <p>
-                <strong class="text-slate-900">Surat Penugasan Guru &amp; Tendik :</strong> Penerbitan Surat Tugas dilakukan melalui menu <em>Cetak Surat Tugas</em> pada laman <strong>Data Kepegawaian</strong>, kemudian diinput ke laman <em>Surat Tugas</em> pada <strong>Agenda Surat Keluar</strong>.
-              </p>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-              <p>
-                <strong class="text-slate-900">Surat Mutasi Murid Keluar &amp; Masuk :</strong> Penerbitan Surat Mutasi Murid Keluar dan Masuk dilakukan pada <em>Laman Input Surat Mutasi Keluar &amp; Surat Mutasi Masuk</em> pada laman <strong>Data Kesiswaan</strong>, kemudian diinput ke laman <em>Surat Umum</em> pada <strong>Agenda Surat Keluar</strong>.
-              </p>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-              <p>
-                <strong class="text-slate-900">Generator Soal :</strong> Untuk pembuatan soal Ulangan Harian dan Tugas di Kelas, pastikan <strong>Kelas</strong>, <strong>Matpel</strong>, dan <strong>CP</strong> yang diinput sudah sesuai.
-              </p>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-              <p>
-                <strong class="text-slate-900">Standar Cetak Resmi Folio / A4 :</strong> Dokumen DUK dan naskah soal menggunakan ukuran kertas <strong>Folio (21 &times; 33 cm)</strong>, selain itu menggunakan ukuran kertas <strong>A4</strong>.
-              </p>
-            </div>
-          </div>
+          <div id="sop-list" class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"></div>
         </section>
 
       </div>
 
-      <!-- ========================================================= -->
-      <!-- KOLOM KANAN (LEBIH KECIL - 4 KOLOM): BOX LOGIN OTENTIKASI -->
-      <!-- ========================================================= -->
+      <!-- KOLOM KANAN (4 KOLOM): PANEL AUTH & LOG -->
       <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
 
-        <!-- Box Login Otentikasi SSO Lokal 12 Jam -->
+        <!-- Box Login Otentikasi SSO Lokal -->
         <div class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 relative overflow-hidden">
           <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-500 via-blue-700 to-slate-900"></div>
 
-          <!-- Tampilan Saat BELUM Login -->
+          <!-- Form Login -->
           <div id="auth-login-view">
             <div class="flex items-center gap-3 mb-4 pt-1">
               <div class="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 p-1.5 flex items-center justify-center shrink-0">
@@ -643,7 +249,7 @@
             </form>
           </div>
 
-          <!-- Tampilan Saat SUDAH Login (Ringkasan Akun Aktif) -->
+          <!-- Profil Sesi Aktif -->
           <div id="auth-profile-view" class="hidden pt-1">
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
@@ -685,7 +291,7 @@
           </div>
         </div>
 
-        <!-- Panel Log Navigasi Modul di Kolom Kanan -->
+        <!-- Panel Log Navigasi Modul -->
         <div class="bg-white/95 backdrop-blur rounded-3xl p-5 border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3.5">
             <div class="flex items-center gap-2">
@@ -703,7 +309,6 @@
         </div>
 
       </aside>
-
     </div>
   </main>
 
@@ -714,59 +319,324 @@
   </footer>
 
   <script>
-    // Inisialisasi ikon Lucide
-    lucide.createIcons();
+    // =========================================================================
+    // 1. KONFIGURASI TERPUSAT (DATA-DRIVEN UI)
+    // =========================================================================
+    const PORTAL_GAS_URL = 'https://script.google.com/macros/s/AKfycbwiB5TLmOtNLQnmy0cy8uXjTKdiya9rz8Va-9hx8JYJtFKJJGFYClWqMWYhcfkq0X1Wuw/exec';
+    const SESSION_STORAGE_KEY = 'sdnkapuk01_portal_session_v1';
+    const STATS_CACHE_KEY = 'sdnkapuk01_portal_stats_v1';
+    const SESSION_DURATION_MS = 12 * 60 * 60 * 1000; // 12 Jam
 
-    // Tampilkan tanggal Indonesia (dd mmmm yyyy) dan tahun berjalan
-    function initIndonesianDate() {
-      const months = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-      ];
+    const STATS_CONFIG = [
+      {
+        id: 'stat-gtk',
+        label: 'GTK Aktif',
+        unit: 'Pegawai',
+        subtext: 'Guru & Tendik',
+        icon: 'id-card',
+        border: 'border-emerald-200/70',
+        pill: 'text-emerald-700 bg-emerald-50',
+        subClass: 'font-semibold text-emerald-700',
+        iconBox: 'bg-emerald-50 text-emerald-700',
+      },
+      {
+        id: 'stat-siswa',
+        label: 'Siswa Aktif',
+        unit: 'Murid',
+        useTodayDate: true,
+        dateAccent: 'text-blue-700',
+        icon: 'graduation-cap',
+        border: 'border-blue-200/70',
+        pill: 'text-blue-700 bg-blue-50',
+        iconBox: 'bg-blue-50 text-blue-700',
+      },
+      {
+        id: 'stat-surat-masuk',
+        label: 'Surat Masuk',
+        unit: 'Agenda',
+        subtext: 'Surat Umum & SK',
+        icon: 'inbox',
+        border: 'border-rose-200/70',
+        pill: 'text-rose-700 bg-rose-50',
+        subClass: 'font-semibold text-rose-700',
+        iconBox: 'bg-rose-50 text-rose-700',
+      },
+      {
+        id: 'stat-surat-keluar',
+        label: 'Surat Keluar',
+        unit: 'Agenda',
+        useTodayDate: true,
+        dateAccent: 'text-indigo-700',
+        icon: 'send',
+        border: 'border-indigo-200/70',
+        pill: 'text-indigo-700 bg-indigo-50',
+        iconBox: 'bg-indigo-50 text-indigo-700',
+      },
+    ];
+
+    const MODULE_GROUPS = [
+      {
+        id: 'group-kepegawaian-kesiswaan',
+        title: 'Kepegawaian & Kesiswaan',
+        subtitle: 'Database induk peserta didik, mutasi, serta guru & tenaga kependidikan',
+        accentBar: 'from-sky-500 to-blue-800',
+        isPublicGroup: false,
+        modules: [
+          {
+            key: 'kesiswaan',
+            title: 'Data Kesiswaan',
+            desc: 'Kelola biodata murid per rombel, surat mutasi masuk/keluar, serta pemindahan siswa ke tab PD_KELUAR.',
+            url: 'https://sdnkapuk01.github.io/kesiswaan/',
+            icon: 'users',
+            cardStyle: 'border-blue-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-sky-50/80 hover:border-blue-500',
+            iconStyle: 'from-slate-900 to-blue-700',
+            titleHover: 'group-hover:text-blue-800',
+            arrowHover: 'group-hover:text-blue-700',
+            actionHover: 'group-hover:text-blue-700',
+          },
+          {
+            key: 'kepegawaian',
+            title: 'Data Kepegawaian',
+            desc: 'Administrasi GTK, cetak Surat Tugas guru & tendik, serta penyusunan DUK format Folio (21 × 33 cm).',
+            url: 'https://sdnkapuk01.github.io/kepegawaian/',
+            icon: 'briefcase',
+            cardStyle: 'border-emerald-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-emerald-50/80 hover:border-emerald-500',
+            iconStyle: 'from-emerald-800 to-emerald-600',
+            titleHover: 'group-hover:text-emerald-800',
+            arrowHover: 'group-hover:text-emerald-700',
+            actionHover: 'group-hover:text-emerald-700',
+          },
+        ],
+      },
+      {
+        id: 'group-persuratan',
+        title: 'Persuratan',
+        subtitle: 'Buku agenda surat masuk dan agenda surat keluar sekolah',
+        accentBar: 'from-rose-500 to-slate-800',
+        isPublicGroup: false,
+        modules: [
+          {
+            key: 'surat-masuk',
+            title: 'Agenda Surat Masuk',
+            desc: 'Registrasi Surat Masuk, SK, dan Peraturan beserta disposisi dan arsip digital dokumen masuk.',
+            url: 'https://sdnkapuk01.github.io/surat-masuk/',
+            icon: 'inbox',
+            cardStyle: 'border-rose-200/80 bg-gradient-to-br from-rose-50/70 via-white to-slate-100/70 hover:border-rose-500',
+            iconStyle: 'from-rose-600 to-slate-800',
+            titleHover: 'group-hover:text-rose-700',
+            arrowHover: 'group-hover:text-rose-600',
+            actionHover: 'group-hover:text-rose-700',
+          },
+          {
+            key: 'surat-keluar',
+            title: 'Agenda Surat Keluar',
+            desc: 'Registrasi Surat Tugas, Surat Umum (mutasi murid), dan penomoran resmi surat keluar sekolah.',
+            url: 'https://sdnkapuk01.github.io/surat-keluar/',
+            icon: 'send',
+            cardStyle: 'border-indigo-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-blue-100/60 hover:border-blue-800',
+            iconStyle: 'from-slate-900 to-blue-800',
+            titleHover: 'group-hover:text-blue-900',
+            arrowHover: 'group-hover:text-blue-800',
+            actionHover: 'group-hover:text-blue-900',
+          },
+        ],
+      },
+      {
+        id: 'group-generator-soal',
+        title: 'Generator Soal',
+        subtitle: 'Perangkat penyusunan naskah Ulangan Harian dan Asesmen Sumatif sekolah',
+        accentBar: 'from-amber-500 to-blue-800',
+        isPublicGroup: true,
+        modules: [
+          {
+            key: 'generator-soal',
+            title: 'Generator Soal UH',
+            desc: 'Penyusunan naskah Ulangan Harian dan Tugas Kelas sesuai Kelas, Matpel, dan CP pada kertas Folio.',
+            url: 'https://sdnkapuk01.github.io/generator-soal/',
+            icon: 'file-text',
+            isPublic: true,
+            cardStyle: 'border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-sky-50/80 hover:border-amber-500',
+            iconStyle: 'from-amber-600 to-blue-800',
+            titleHover: 'group-hover:text-amber-800',
+            arrowHover: 'group-hover:text-amber-700',
+            footerBorder: 'border-amber-200/70',
+            actionClass: 'text-amber-800 group-hover:text-amber-900',
+          },
+          {
+            key: 'generator-soal-sumatif',
+            title: 'Generator Soal Sumatif',
+            desc: 'Penyusunan naskah Asesmen Sumatif Sekolah Dasar (ASSD) terstruktur sesuai kisi-kisi pada kertas Folio.',
+            url: 'https://sdnkapuk01.github.io/generator-soal-assd/',
+            icon: 'file-spreadsheet',
+            isPublic: true,
+            cardStyle: 'border-sky-300 bg-gradient-to-br from-sky-50/90 via-white to-amber-50/70 hover:border-sky-500',
+            iconStyle: 'from-blue-800 to-amber-600',
+            titleHover: 'group-hover:text-blue-800',
+            arrowHover: 'group-hover:text-blue-700',
+            footerBorder: 'border-sky-200/70',
+            actionClass: 'text-blue-800 group-hover:text-blue-900',
+          },
+        ],
+      },
+    ];
+
+    const SOP_ITEMS = [
+      '<strong>Mutasi Keluar Siswa :</strong> Data siswa mutasi dipindahkan ke tab <code class="text-blue-800 font-semibold">PD_KELUAR</code> melalui konfirmasi eksplisit, untuk diinput / dicocokkan dengan DAPODIK.',
+      '<strong>Surat Penugasan Guru &amp; Tendik :</strong> Penerbitan Surat Tugas dilakukan melalui menu <em>Cetak Surat Tugas</em> pada laman <strong>Data Kepegawaian</strong>, kemudian diinput ke laman <em>Surat Tugas</em> pada <strong>Agenda Surat Keluar</strong>.',
+      '<strong>Surat Mutasi Murid Keluar &amp; Masuk :</strong> Penerbitan Surat Mutasi Murid Keluar dan Masuk dilakukan pada <em>Laman Input Surat Mutasi Keluar &amp; Surat Mutasi Masuk</em> pada laman <strong>Data Kesiswaan</strong>, kemudian diinput ke laman <em>Surat Umum</em> pada <strong>Agenda Surat Keluar</strong>.',
+      '<strong>Generator Soal :</strong> Untuk pembuatan soal Ulangan Harian dan Tugas di Kelas, pastikan <strong>Kelas</strong>, <strong>Matpel</strong>, dan <strong>CP</strong> yang diinput sudah sesuai.',
+      '<strong>Standar Cetak Resmi Folio / A4 :</strong> Dokumen DUK dan naskah soal menggunakan ukuran kertas <strong>Folio (21 &times; 33 cm)</strong>, selain itu menggunakan ukuran kertas <strong>A4</strong>.',
+    ];
+
+    // =========================================================================
+    // 2. RENDER KOMPONEN UI
+    // =========================================================================
+    function getFormattedDates() {
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
       const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const now = new Date();
-      const dayName = days[now.getDay()];
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const mmmm = months[now.getMonth()];
       const yyyy = now.getFullYear();
-      const formattedLongDate = `${dd} ${mmmm} ${yyyy}`;
-      const formattedCardDate = `${dd}-${mm}-${yyyy}`;
 
-      document.getElementById('live-date').textContent = `${dayName}, ${formattedLongDate}`;
-      document.getElementById('year-now').textContent = yyyy;
-
-      // Isi tanggal hari ini (dd-mm-yyyy) pada label kartu statistik Siswa Aktif dan Surat Keluar
-      const statDateSiswa = document.getElementById('stat-date-siswa');
-      const statDateSuratKeluar = document.getElementById('stat-date-surat-keluar');
-      if (statDateSiswa) statDateSiswa.textContent = formattedCardDate;
-      if (statDateSuratKeluar) statDateSuratKeluar.textContent = formattedCardDate;
+      return {
+        longDate: `${days[now.getDay()]}, ${dd} ${months[now.getMonth()]} ${yyyy}`,
+        shortDate: `${dd}-${mm}-${yyyy}`,
+        year: yyyy,
+      };
     }
 
-    // Toast notification non-blocking di pojok kanan atas
+    function renderInitialLayout() {
+      const dates = getFormattedDates();
+      document.getElementById('live-date').textContent = dates.longDate;
+      document.getElementById('year-now').textContent = dates.year;
+
+      // Render Kartu Statistik
+      document.getElementById('stats-grid').innerHTML = STATS_CONFIG.map((item) => `
+        <div class="bg-white/95 backdrop-blur rounded-2xl p-4 ${item.border} border shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <h2 id="${item.id}" class="text-2xl font-extrabold text-slate-900">—</h2>
+                <span class="text-[11px] font-semibold ${item.pill} px-2 py-0.5 rounded-full">${item.unit}</span>
+              </div>
+              ${
+                item.useTodayDate
+                  ? `<p class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Data Per : <span class="font-semibold ${item.dateAccent}">${dates.shortDate}</span></p>`
+                  : `<p class="text-[11px] ${item.subClass} mt-1 whitespace-nowrap">${item.subtext}</p>`
+              }
+            </div>
+            <div class="p-2 rounded-xl ${item.iconBox} shrink-0">
+              <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Kelompok Modul
+      document.getElementById('module-groups-container').innerHTML = MODULE_GROUPS.map((group) => `
+        <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full bg-gradient-to-b ${group.accentBar}"></span>
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">${group.title}</h2>
+                <p class="text-xs text-slate-500">${group.subtitle}</p>
+              </div>
+            </div>
+            <span data-group-badge="${group.id}" class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full ${
+              group.isPublicGroup
+                ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                : 'bg-slate-100 text-slate-600 border border-slate-200'
+            }">
+              ${group.isPublicGroup ? 'Terbuka Publik' : 'Terkunci (Login Diperlukan)'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${group.modules.map((mod) => `
+              <a
+                data-module="${mod.key}"
+                data-public="${mod.isPublic ? 'true' : 'false'}"
+                href="${mod.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="handleModuleLaunch(event, '${mod.title}', '${mod.key}')"
+                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border ${mod.cardStyle} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${
+                  mod.isPublic ? '' : 'opacity-50 pointer-events-none grayscale select-none'
+                }"
+              >
+                <div class="flex items-start gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${mod.iconStyle} text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="${mod.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-base font-bold text-slate-900 ${mod.titleHover} transition-colors">${mod.title}</h3>
+                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 ${mod.arrowHover} shrink-0"></i>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${mod.desc}</p>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-t ${mod.footerBorder || 'border-slate-200/70'} flex items-center justify-between text-xs">
+                  <span class="lock-status inline-flex items-center gap-1 ${mod.isPublic ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-medium'}">
+                    <i data-lucide="${mod.isPublic ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
+                    <span>${mod.isPublic ? 'Bebas Akses' : 'Terkunci sebelum login'}</span>
+                  </span>
+                  <span class="font-semibold ${mod.actionClass || `text-slate-700 ${mod.actionHover}`}">Buka Aplikasi &rarr;</span>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Render Daftar SOP
+      document.getElementById('sop-list').innerHTML = SOP_ITEMS.map((text) => `
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
+          <p>${text}</p>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 3. NOTIFIKASI & LOG AKTIVITAS (AMAN DARI XSS)
+    // =========================================================================
     function showToast(title, message, type = 'info') {
       const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-
       const styles = {
         info: 'bg-slate-900/95 text-white border-sky-400/40',
         success: 'bg-emerald-900/95 text-white border-emerald-400/40',
         warning: 'bg-amber-900/95 text-white border-amber-400/40',
       };
 
+      const toast = document.createElement('div');
       toast.className = `toast-enter pointer-events-auto rounded-2xl border px-4 py-3 shadow-xl backdrop-blur-md flex items-start gap-3 ${styles[type] || styles.info}`;
-      toast.innerHTML = `
-        <div class="mt-0.5 text-sky-300">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i>
-        </div>
-        <div class="flex-1 min-w-0">
-          <p class="text-xs font-bold tracking-wide">${title}</p>
-          <p class="text-xs text-slate-200 mt-0.5 leading-snug">${message}</p>
-        </div>
-      `;
 
+      const iconWrap = document.createElement('div');
+      iconWrap.className = 'mt-0.5 text-sky-300';
+      iconWrap.innerHTML = '<i data-lucide="bell-ring" class="w-4 h-4"></i>';
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'flex-1 min-w-0';
+
+      const titleEl = document.createElement('p');
+      titleEl.className = 'text-xs font-bold tracking-wide';
+      titleEl.textContent = title;
+
+      const msgEl = document.createElement('p');
+      msgEl.className = 'text-xs text-slate-200 mt-0.5 leading-snug';
+      msgEl.textContent = message;
+
+      textWrap.append(titleEl, msgEl);
+      toast.append(iconWrap, textWrap);
       container.appendChild(toast);
-      lucide.createIcons({ nodes: [toast] });
+
+      lucide.createIcons({ nodes: [iconWrap] });
 
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -776,13 +646,36 @@
       }, 3200);
     }
 
-    // Konstanta kunci sesi bersama (dapat dibaca seluruh sub-halaman di sdnkapuk01.github.io)
-    const SESSION_STORAGE_KEY = 'sdnkapuk01_portal_session_v1';
-    const SESSION_DURATION_MS = 12 * 60 * 60 * 1000; // 12 Jam
+    function appendActivityLog(actorName, moduleName) {
+      const logList = document.getElementById('activity-log');
+      const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
-    // URL Web App Google Apps Script terpusat
-    const STATS_GAS_URL = 'https://script.google.com/macros/s/AKfycbwiB5TLmOtNLQnmy0cy8uXjTKdiya9rz8Va-9hx8JYJtFKJJGFYClWqMWYhcfkq0X1Wuw/exec';
+      const item = document.createElement('li');
+      item.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-50/70 border border-blue-100';
 
+      const textEl = document.createElement('span');
+      textEl.className = 'text-slate-800 font-medium truncate';
+      textEl.textContent = `${actorName} membuka `;
+
+      const strongEl = document.createElement('strong');
+      strongEl.textContent = moduleName;
+      textEl.appendChild(strongEl);
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'text-[11px] font-semibold text-blue-700 shrink-0';
+      timeEl.textContent = `${timeStr} WIB`;
+
+      item.append(textEl, timeEl);
+      logList.prepend(item);
+
+      while (logList.children.length > 6) {
+        logList.removeChild(logList.lastElementChild);
+      }
+    }
+
+    // =========================================================================
+    // 4. MANAJEMEN SESI & HAK AKSES UI
+    // =========================================================================
     function getActiveSession() {
       try {
         const raw = localStorage.getItem(SESSION_STORAGE_KEY);
@@ -793,7 +686,7 @@
           return null;
         }
         return session;
-      } catch (e) {
+      } catch {
         return null;
       }
     }
@@ -801,39 +694,43 @@
     async function submitPortalLogin(event) {
       event.preventDefault();
       const username = document.getElementById('login-username').value.trim();
-      const pin = document.getElementById('login-pin').value.trim();
+      const pin = document.getElementById('login-pin').value;
       const errorBox = document.getElementById('login-error-msg');
       const btnSubmit = document.getElementById('btn-login-submit');
 
       errorBox.classList.add('hidden');
+      errorBox.textContent = '';
       btnSubmit.disabled = true;
       btnSubmit.classList.add('opacity-70');
 
       try {
-        const url = `${STATS_GAS_URL}?action=loginUser&username=${encodeURIComponent(username)}&pin=${encodeURIComponent(pin)}`;
-        const response = await fetch(url);
+        const response = await fetch(PORTAL_GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'loginUser', username, pin }),
+        });
         const result = await response.json();
 
-        if (result && result.status === 'success') {
+        if (result && result.status === 'success' && result.data) {
           const sessionPayload = {
             token: result.data.token,
             username: result.data.username,
             nama: result.data.nama,
-            role: result.data.role, // 'admin' | 'operator' | 'viewer'
-            allowedModules: result.data.allowedModules, // ['ALL'] atau ['kesiswaan', 'surat-keluar']
+            role: result.data.role || 'viewer',
+            allowedModules: Array.isArray(result.data.allowedModules) ? result.data.allowedModules : [],
             expiresAt: Date.now() + SESSION_DURATION_MS,
           };
 
           localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionPayload));
           document.getElementById('login-form').reset();
           applySessionUI(sessionPayload);
-          loadLiveStatsFromSheets();
+          loadLiveStatsFromSheets({ forceRefresh: true });
           showToast('Login Berhasil', `Selamat datang, ${sessionPayload.nama}. Sesi aktif selama 12 jam.`, 'success');
         } else {
           errorBox.textContent = (result && result.message) || 'Username atau PIN tidak valid.';
           errorBox.classList.remove('hidden');
         }
-      } catch (err) {
+      } catch {
         errorBox.textContent = 'Gagal terhubung ke server autentikasi GAS. Periksa koneksi internet.';
         errorBox.classList.remove('hidden');
       } finally {
@@ -848,47 +745,91 @@
       showToast('Sesi Diakhiri', 'Modul administrasi dikunci kembali. Generator Soal tetap aktif.', 'info');
     }
 
-    // Menerapkan hak akses UI: sebelum login hanya Generator Soal yang aktif
+    function setCardLockState(card, isUnlocked, lockedText = 'Terkunci') {
+      const lockLabel = card.querySelector('.lock-status');
+      if (isUnlocked) {
+        card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
+        if (lockLabel) {
+          lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Aktif</span>';
+        }
+      } else {
+        card.classList.add('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
+        if (lockLabel) {
+          lockLabel.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i> <span>${lockedText}</span>`;
+        }
+      }
+    }
+
     function applySessionUI(session) {
-      const badge1 = document.getElementById('badge-role-1');
-      const badge2 = document.getElementById('badge-role-2');
       const userNameEl = document.getElementById('active-user-name');
       const userRoleEl = document.getElementById('active-user-role');
       const btnHeaderLogout = document.getElementById('btn-header-logout');
-
       const loginView = document.getElementById('auth-login-view');
       const profileView = document.getElementById('auth-profile-view');
       const cards = document.querySelectorAll('.module-card');
-      const publicModules = ['generator-soal', 'generator-soal-sumatif'];
+
+      const roleMeta = {
+        admin: {
+          header: 'Admin (Akses Penuh • 12 Jam)',
+          b1: 'Akses Penuh (Kelola & Mutasi)',
+          b2: 'Akses Penuh (Input & Arsip)',
+          b3: 'Terbuka Publik (Admin)',
+          cls: 'bg-blue-50 text-blue-800 border-blue-200',
+        },
+        operator: {
+          header: 'Operator / Staf TU (Sesi 12 Jam)',
+          b1: 'Operator (Sesuai Wewenang Modul)',
+          b2: 'Operator (Input Agenda)',
+          b3: 'Terbuka Publik (Operator)',
+          cls: 'bg-amber-50 text-amber-800 border-amber-200',
+        },
+        viewer: {
+          header: 'Viewer / Pimpinan (Read-Only)',
+          b1: 'Read-Only (Pantau & Unduh Rekap)',
+          b2: 'Read-Only (Pantau Agenda)',
+          b3: 'Terbuka Publik (Viewer)',
+          cls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        },
+      };
+
+      const updateGroupBadges = (b1Text, b2Text, b3Text, extraClass) => {
+        const map = {
+          'group-kepegawaian-kesiswaan': b1Text,
+          'group-persuratan': b2Text,
+          'group-generator-soal': b3Text,
+        };
+        Object.entries(map).forEach(([groupId, text]) => {
+          const el = document.querySelector(`[data-group-badge="${groupId}"]`);
+          if (el) {
+            el.textContent = text;
+            el.className = `self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full border ${extraClass}`;
+          }
+        });
+      };
 
       if (!session) {
-        // Status Header
         userNameEl.textContent = 'Akses Publik (Terbatas)';
         userRoleEl.textContent = 'Silakan login di panel kanan';
         btnHeaderLogout.classList.add('hidden');
         btnHeaderLogout.classList.remove('inline-flex');
-
-        // Tampilkan form login di kolom kanan
         loginView.classList.remove('hidden');
         profileView.classList.add('hidden');
 
-        // Badge kelompok modul
-        badge1.textContent = 'Terkunci (Login Diperlukan)';
-        badge1.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
-        badge2.textContent = 'Terkunci (Login Diperlukan)';
-        badge2.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+        updateGroupBadges(
+          'Terkunci (Login Diperlukan)',
+          'Terkunci (Login Diperlukan)',
+          'Terbuka Publik',
+          'bg-slate-100 text-slate-600 border-slate-200'
+        );
+        const publicBadge = document.querySelector('[data-group-badge="group-generator-soal"]');
+        if (publicBadge) publicBadge.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
 
-        // Nonaktifkan semua kartu kecuali modul Generator Soal
         cards.forEach((card) => {
-          const modKey = card.getAttribute('data-module');
-          const lockLabel = card.querySelector('.lock-status');
-          if (publicModules.includes(modKey)) {
-            card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
-          } else {
-            card.classList.add('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
-            if (lockLabel) {
-              lockLabel.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Terkunci';
-            }
+          const isPublic = card.dataset.public === 'true';
+          setCardLockState(card, isPublic, 'Terkunci sebelum login');
+          if (isPublic) {
+            const lockLabel = card.querySelector('.lock-status');
+            if (lockLabel) lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5"></i> <span>Bebas Akses</span>';
           }
         });
 
@@ -896,100 +837,56 @@
         return;
       }
 
-      // Status Header saat sudah login
-      userNameEl.textContent = session.nama;
-      btnHeaderLogout.classList.remove('hidden');
-      btnHeaderLogout.classList.add('inline-flex');
-
-      // Tampilkan profil sesi di kolom kanan
-      loginView.classList.add('hidden');
-      profileView.classList.remove('hidden');
-      document.getElementById('sidebar-user-name').textContent = session.nama;
-      document.getElementById('sidebar-user-username').textContent = `@${session.username}`;
-      document.getElementById('sidebar-user-role').textContent = String(session.role || 'viewer').toUpperCase();
-
-      const expDate = new Date(session.expiresAt);
-      const expStr = expDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('sidebar-session-expiry').textContent = `s.d. ${expStr} WIB`;
-
       const role = String(session.role || 'viewer').toLowerCase();
-      const allowed = Array.isArray(session.allowedModules) ? session.allowedModules : ['ALL'];
+      const meta = roleMeta[role] || roleMeta.viewer;
+      const allowed = Array.isArray(session.allowedModules) ? session.allowedModules : [];
       const isAllAllowed = role === 'admin' || allowed.includes('ALL');
 
-      cards.forEach((card) => {
-        const modKey = card.getAttribute('data-module');
-        const lockLabel = card.querySelector('.lock-status');
-        if (publicModules.includes(modKey) || isAllAllowed || allowed.includes(modKey)) {
-          card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
-          if (lockLabel) {
-            lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Aktif</span>';
-          }
-        } else {
-          card.classList.add('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
-          if (lockLabel) {
-            lockLabel.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Di luar wewenang';
-          }
-        }
-      });
+      userNameEl.textContent = session.nama;
+      userRoleEl.textContent = meta.header;
+      btnHeaderLogout.classList.remove('hidden');
+      btnHeaderLogout.classList.add('inline-flex');
+      loginView.classList.add('hidden');
+      profileView.classList.remove('hidden');
 
-      if (role === 'admin') {
-        userRoleEl.textContent = 'Admin (Akses Penuh • 12 Jam)';
-        badge1.textContent = 'Akses Penuh (Kelola & Mutasi)';
-        badge1.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200';
-        badge2.textContent = 'Akses Penuh (Input & Arsip)';
-        badge2.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200';
-      } else if (role === 'operator') {
-        userRoleEl.textContent = 'Operator / Staf TU (Sesi 12 Jam)';
-        badge1.textContent = 'Operator (Sesuai Wewenang Modul)';
-        badge1.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
-        badge2.textContent = 'Operator (Input Agenda)';
-        badge2.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
-      } else {
-        userRoleEl.textContent = 'Viewer / Pimpinan (Read-Only)';
-        badge1.textContent = 'Read-Only (Pantau & Unduh Rekap)';
-        badge1.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
-        badge2.textContent = 'Read-Only (Pantau Agenda)';
-        badge2.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
-      }
+      document.getElementById('sidebar-user-name').textContent = session.nama;
+      document.getElementById('sidebar-user-username').textContent = `@${session.username}`;
+      document.getElementById('sidebar-user-role').textContent = role.toUpperCase();
+
+      const expStr = new Date(session.expiresAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('sidebar-session-expiry').textContent = `s.d. ${expStr} WIB`;
+
+      updateGroupBadges(meta.b1, meta.b2, meta.b3, meta.cls);
+
+      cards.forEach((card) => {
+        const isPublic = card.dataset.public === 'true';
+        const isUnlocked = isPublic || isAllAllowed || allowed.includes(card.dataset.module);
+        setCardLockState(card, isUnlocked, 'Di luar wewenang');
+      });
 
       lucide.createIcons();
     }
 
-    // Mencatat navigasi saat pengguna membuka salah satu aplikasi
-    function handleModuleLaunch(event, moduleName, moduleKey, url) {
+    function handleModuleLaunch(event, moduleName, moduleKey) {
       const session = getActiveSession();
-      const publicModules = ['generator-soal', 'generator-soal-sumatif'];
+      const card = document.querySelector(`[data-module="${moduleKey}"]`);
+      const isPublic = card && card.dataset.public === 'true';
 
-      // Izinkan modul Generator Soal dibuka tanpa login
-      if (!session && !publicModules.includes(moduleKey)) {
+      if (!session && !isPublic) {
         event.preventDefault();
         document.getElementById('login-username').focus();
         showToast('Akses Terkunci', 'Silakan login pada kolom sebelah kanan untuk membuka modul ini.', 'warning');
         return;
       }
 
-      const logList = document.getElementById('activity-log');
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      const actorName = session ? session.nama : 'Pengguna Publik';
-
-      const item = document.createElement('li');
-      item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 border border-blue-100';
-      item.innerHTML = `
-        <span class="text-slate-800 font-medium">${actorName} membuka <strong>${moduleName}</strong></span>
-        <span class="text-[11px] font-semibold text-blue-700 shrink-0 ml-2">${timeStr} WIB</span>
-      `;
-
-      logList.prepend(item);
-      if (logList.children.length > 6) {
-        logList.removeChild(logList.lastElementChild);
-      }
-
+      appendActivityLog(session ? session.nama : 'Pengguna Publik', moduleName);
       const roleLabel = session ? `Sesi ${session.role.toUpperCase()} diteruskan otomatis.` : 'Membuka modul akses publik.';
       showToast(`Membuka ${moduleName}`, roleLabel, 'info');
     }
 
-    // Fungsi pembantu untuk memperbarui angka statistik real-time dari Google Sheets
+    // =========================================================================
+    // 5. SINKRONISASI STATISTIK DENGAN CACHE RINGAN (STALE-WHILE-REVALIDATE)
+    // =========================================================================
     function updateDashboardStats(stats = {}) {
       if (stats.gtk !== undefined) document.getElementById('stat-gtk').textContent = stats.gtk;
       if (stats.siswa !== undefined) document.getElementById('stat-siswa').textContent = stats.siswa;
@@ -997,33 +894,37 @@
       if (stats.suratKeluar !== undefined) document.getElementById('stat-surat-keluar').textContent = stats.suratKeluar;
     }
 
-    async function loadLiveStatsFromSheets() {
-      if (!STATS_GAS_URL || STATS_GAS_URL.includes('PASTE_URL')) {
-        return;
+    async function loadLiveStatsFromSheets({ forceRefresh = false } = {}) {
+      // Tampilkan cache terakhir lebih dulu agar angka langsung muncul
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null');
+          if (cached && cached.data) updateDashboardStats(cached.data);
+        } catch {}
       }
 
       try {
-        const response = await fetch(`${STATS_GAS_URL}?action=getPortalStats`);
+        const response = await fetch(`${PORTAL_GAS_URL}?action=getPortalStats`);
         const result = await response.json();
 
-        if (result && result.status === 'success') {
-          updateDashboardStats({
+        if (result && result.status === 'success' && result.data) {
+          const mapped = {
             gtk: result.data.gtkAktif,
             siswa: result.data.siswaAktif,
             suratMasuk: result.data.suratMasuk,
             suratKeluar: result.data.suratKeluar,
-          });
+          };
+          updateDashboardStats(mapped);
+          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify({ updatedAt: Date.now(), data: mapped }));
         }
-      } catch (error) {
+      } catch {
         showToast('Sinkronisasi Statistik', 'Gagal memuat rekap terbaru dari Google Sheets.', 'warning');
       }
     }
 
-    // Jalankan saat halaman dimuat
     window.addEventListener('DOMContentLoaded', () => {
-      initIndonesianDate();
-      const session = getActiveSession();
-      applySessionUI(session);
+      renderInitialLayout();
+      applySessionUI(getActiveSession());
       loadLiveStatsFromSheets();
     });
   </script>
