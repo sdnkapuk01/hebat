@@ -75,6 +75,101 @@
   <!-- Container Toast Notification -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+  <!-- Modal Ganti PIN -->
+  <div id="modal-change-pin" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-blue-700 to-slate-900"></div>
+
+      <div class="flex items-center justify-between mb-4 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Ubah PIN Akses</h3>
+            <p class="text-xs text-slate-500">Perbarui kredensial masuk portal Anda</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeChangePinModal()"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="change-pin-form" onsubmit="submitChangePin(event)" class="space-y-3.5">
+        <div>
+          <label for="cp-username" class="block text-xs font-semibold text-slate-700 mb-1">Username / Email Akun</label>
+          <input
+            type="text"
+            id="cp-username"
+            required
+            placeholder="Masukkan username Anda"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+
+        <div>
+          <label for="cp-old-pin" class="block text-xs font-semibold text-slate-700 mb-1">PIN Lama</label>
+          <input
+            type="password"
+            id="cp-old-pin"
+            required
+            placeholder="Masukkan PIN saat ini"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cp-new-pin" class="block text-xs font-semibold text-slate-700 mb-1">PIN Baru</label>
+            <input
+              type="password"
+              id="cp-new-pin"
+              required
+              minlength="4"
+              placeholder="Min. 4 karakter"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+          <div>
+            <label for="cp-confirm-pin" class="block text-xs font-semibold text-slate-700 mb-1">Konfirmasi PIN Baru</label>
+            <input
+              type="password"
+              id="cp-confirm-pin"
+              required
+              minlength="4"
+              placeholder="Ulangi PIN baru"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+        </div>
+
+        <p id="cp-error-msg" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onclick="closeChangePinModal()"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            id="btn-cp-submit"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-700 to-slate-900 hover:from-blue-800 hover:to-slate-950 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Simpan PIN Baru</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Header Utama Portal -->
   <header class="relative z-10 bg-gradient-to-r from-sky-600 via-blue-700 to-slate-900 text-white shadow-lg border-b border-blue-400/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
@@ -220,7 +315,16 @@
               </div>
 
               <div>
-                <label for="login-pin" class="block text-xs font-semibold text-slate-700 mb-1.5">PIN / Kata Sandi</label>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="login-pin" class="block text-xs font-semibold text-slate-700">PIN / Kata Sandi</label>
+                  <button
+                    type="button"
+                    onclick="openChangePinModal()"
+                    class="text-[11px] font-semibold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer"
+                  >
+                    Ganti PIN?
+                  </button>
+                </div>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
                     <i data-lucide="key-round" class="w-4 h-4"></i>
@@ -280,14 +384,25 @@
               </div>
             </div>
 
-            <button
-              type="button"
-              onclick="logoutPortalSession()"
-              class="w-full rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-semibold text-xs py-2.5 px-4 transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <i data-lucide="log-out" class="w-4 h-4"></i>
-              <span>Keluar / Kunci Kembali Modul</span>
-            </button>
+            <div class="space-y-2">
+              <button
+                type="button"
+                onclick="openChangePinModal()"
+                class="w-full rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 border border-slate-200 hover:border-blue-300 font-semibold text-xs py-2.5 px-4 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <span>Ganti PIN Akses</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="logoutPortalSession()"
+                class="w-full rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-semibold text-xs py-2.5 px-4 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Keluar / Kunci Kembali Modul</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -674,7 +789,114 @@
     }
 
     // =========================================================================
-    // 4. MANAJEMEN SESI & HAK AKSES UI
+    // 4. FITUR MODAL GANTI PIN
+    // =========================================================================
+    function openChangePinModal() {
+      const modal = document.getElementById('modal-change-pin');
+      const form = document.getElementById('change-pin-form');
+      const errorBox = document.getElementById('cp-error-msg');
+      const usernameInput = document.getElementById('cp-username');
+
+      form.reset();
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+
+      // Otomatis isi username jika pengguna sedang login atau sudah mengetik di form login
+      const activeSession = getActiveSession();
+      const typedUsername = document.getElementById('login-username').value.trim();
+
+      if (activeSession && activeSession.username) {
+        usernameInput.value = activeSession.username;
+        usernameInput.readOnly = true;
+        usernameInput.classList.add('bg-slate-100', 'text-slate-600');
+      } else {
+        usernameInput.readOnly = false;
+        usernameInput.classList.remove('bg-slate-100', 'text-slate-600');
+        if (typedUsername) usernameInput.value = typedUsername;
+      }
+
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+
+      setTimeout(() => {
+        if (usernameInput.value) {
+          document.getElementById('cp-old-pin').focus();
+        } else {
+          usernameInput.focus();
+        }
+      }, 50);
+    }
+
+    function closeChangePinModal() {
+      document.getElementById('modal-change-pin').classList.add('hidden');
+    }
+
+    async function submitChangePin(event) {
+      event.preventDefault();
+      const username = document.getElementById('cp-username').value.trim();
+      const oldPin = document.getElementById('cp-old-pin').value.trim();
+      const newPin = document.getElementById('cp-new-pin').value.trim();
+      const confirmPin = document.getElementById('cp-confirm-pin').value.trim();
+      const errorBox = document.getElementById('cp-error-msg');
+      const btnSubmit = document.getElementById('btn-cp-submit');
+
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+
+      if (newPin.length < 4) {
+        errorBox.textContent = 'PIN baru minimal terdiri dari 4 karakter/angka.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (newPin !== confirmPin) {
+        errorBox.textContent = 'Konfirmasi PIN baru tidak cocok.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (oldPin === newPin) {
+        errorBox.textContent = 'PIN baru harus berbeda dengan PIN lama.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.classList.add('opacity-70');
+
+      try {
+        const response = await fetch(PORTAL_GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'changePin',
+            username,
+            oldPin,
+            newPin,
+          }),
+        });
+        const result = await response.json();
+
+        if (result && result.status === 'success') {
+          closeChangePinModal();
+          document.getElementById('login-username').value = username;
+          document.getElementById('login-pin').value = '';
+          showToast('PIN Diperbarui', result.message || 'PIN baru berhasil disimpan.', 'success');
+        } else {
+          errorBox.textContent = (result && result.message) || 'Gagal mengubah PIN.';
+          errorBox.classList.remove('hidden');
+        }
+      } catch {
+        errorBox.textContent = 'Gagal terhubung ke server GAS. Periksa koneksi internet.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove('opacity-70');
+      }
+    }
+
+    // =========================================================================
+    // 5. MANAJEMEN SESI & HAK AKSES UI
     // =========================================================================
     function getActiveSession() {
       try {
@@ -740,6 +962,14 @@
     }
 
     function logoutPortalSession() {
+      const activeSession = getActiveSession();
+      if (activeSession && activeSession.token) {
+        fetch(PORTAL_GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'logoutUser', token: activeSession.token }),
+        }).catch(() => {});
+      }
       localStorage.removeItem(SESSION_STORAGE_KEY);
       applySessionUI(null);
       showToast('Sesi Diakhiri', 'Modul administrasi dikunci kembali. Generator Soal tetap aktif.', 'info');
@@ -885,7 +1115,7 @@
     }
 
     // =========================================================================
-    // 5. SINKRONISASI STATISTIK DENGAN CACHE RINGAN (STALE-WHILE-REVALIDATE)
+    // 6. SINKRONISASI STATISTIK DENGAN CACHE RINGAN (STALE-WHILE-REVALIDATE)
     // =========================================================================
     function updateDashboardStats(stats = {}) {
       if (stats.gtk !== undefined) document.getElementById('stat-gtk').textContent = stats.gtk;
