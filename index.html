@@ -170,14 +170,14 @@
     </div>
   </div>
 
-  <!-- Header Utama Portal -->
-  <header class="relative z-10 bg-gradient-to-r from-sky-600 via-blue-700 to-slate-900 text-white shadow-lg border-b border-blue-400/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+  <!-- Header Utama Portal (Dirampingkan agar hemat ruang vertikal) -->
+  <header class="relative z-10 bg-gradient-to-r from-sky-600 via-blue-700 to-slate-900 text-white shadow-md border-b border-blue-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
 
         <!-- Identitas Sekolah & Dinas -->
-        <div class="flex items-center gap-3.5 sm:gap-4">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/95 p-1 shadow-sm border border-white/40 flex items-center justify-center shrink-0">
             <img
               src="./logo-dki.png"
               alt="Logo Jaya Raya DKI Jakarta"
@@ -186,7 +186,7 @@
             />
           </div>
 
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/95 p-1 shadow-sm border border-white/40 flex items-center justify-center shrink-0">
             <img
               src="./logo-sdnkapuk01.png"
               alt="Logo SD Negeri Kapuk 01"
@@ -196,40 +196,40 @@
           </div>
 
           <div class="min-w-0">
-            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sky-200">
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-sky-200 leading-none">
               SEKOLAH DASAR NEGERI KAPUK 01
             </p>
-            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight truncate">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight truncate mt-0.5">
               Portal Administrasi Digital
             </h1>
-            <p class="text-xs text-blue-100/90 mt-0.5 truncate">
+            <p class="text-[11px] text-blue-100/90 truncate">
               Jl. Kapuk Raya No. 48A, Kel. Kapuk, Kec. Cengkareng, Kota Adm. Jakarta Barat
             </p>
           </div>
         </div>
 
         <!-- Status Waktu & Autentikasi -->
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2.5">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="live-date" class="text-xs font-medium text-blue-50"></span>
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="live-date" class="text-[11px] font-medium text-blue-50"></span>
           </div>
 
-          <div class="h-4 w-px bg-white/20 hidden sm:block"></div>
+          <div class="h-3.5 w-px bg-white/20 hidden sm:block"></div>
 
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <div class="text-right">
-              <p id="active-user-name" class="text-xs font-bold text-white leading-tight">Akses Publik (Terbatas)</p>
-              <p id="active-user-role" class="text-[11px] text-sky-200 leading-tight">Silakan login di panel kanan</p>
+              <p id="active-user-name" class="text-[11px] font-bold text-white leading-tight">Akses Publik (Terbatas)</p>
+              <p id="active-user-role" class="text-[10px] text-sky-200 leading-tight">Silakan login di panel kanan</p>
             </div>
             <button
               id="btn-header-logout"
               type="button"
               onclick="logoutPortalSession()"
               title="Keluar dari Sesi"
-              class="hidden items-center gap-1.5 bg-slate-900/75 hover:bg-rose-700/90 text-white text-xs font-semibold rounded-xl px-3 py-1.5 border border-white/20 transition-colors cursor-pointer"
+              class="hidden items-center gap-1 bg-slate-900/75 hover:bg-rose-700/90 text-white text-[11px] font-semibold rounded-lg px-2.5 py-1 border border-white/20 transition-colors cursor-pointer"
             >
-              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <i data-lucide="log-out" class="w-3 h-3"></i>
               <span>Keluar</span>
             </button>
           </div>
@@ -240,45 +240,45 @@
   </header>
 
   <!-- Konten Utama Portal -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
       <!-- KOLOM KIRI (8 KOLOM) -->
-      <div class="lg:col-span-8 space-y-6">
+      <div class="lg:col-span-8 space-y-3.5">
 
-        <!-- 1. Kartu Statistik Utama (Dirender Dinamis) -->
+        <!-- 1. Kartu Statistik Utama (Kompak) -->
         <section aria-label="Statistik Administrasi Sekolah">
-          <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+          <div id="stats-grid" class="grid grid-cols-2 xl:grid-cols-4 gap-2.5"></div>
         </section>
 
-        <!-- 2. Kelompok Modul Aplikasi Utama (Dirender Dinamis) -->
-        <section id="module-groups-container" aria-label="Daftar Aplikasi Sekolah" class="space-y-5"></section>
+        <!-- 2. Kelompok Modul Aplikasi Utama (3 Baris Ringkas dalam 1 Halaman) -->
+        <section id="module-groups-container" aria-label="Daftar Aplikasi Sekolah" class="space-y-3"></section>
 
-        <!-- 3. Standar Operasional Administrasi (Dirender Dinamis) -->
-        <section class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
+        <!-- 3. Standar Operasional Administrasi -->
+        <section class="bg-white/95 backdrop-blur rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i>
-              <h3 class="text-base font-bold text-slate-900">Standar Operasional Administrasi</h3>
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+              <h3 class="text-sm font-bold text-slate-900">Standar Operasional Administrasi</h3>
             </div>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">SOP Aktif</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">SOP Aktif</span>
           </div>
-          <div id="sop-list" class="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"></div>
+          <div id="sop-list" class="space-y-2 text-xs text-slate-600 leading-relaxed"></div>
         </section>
 
       </div>
 
       <!-- KOLOM KANAN (4 KOLOM): PANEL AUTH & LOG -->
-      <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-4">
 
         <!-- Box Login Otentikasi SSO Lokal -->
-        <div class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/90 relative overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-sky-500 via-blue-700 to-slate-900"></div>
+        <div class="bg-white/95 backdrop-blur rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200/90 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-500 via-blue-700 to-slate-900"></div>
 
           <!-- Form Login -->
           <div id="auth-login-view">
-            <div class="flex items-center gap-3 mb-4 pt-1">
-              <div class="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 p-1.5 flex items-center justify-center shrink-0">
+            <div class="flex items-center gap-2.5 mb-3 pt-0.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 p-1 flex items-center justify-center shrink-0">
                 <img
                   src="./logo-sdnkapuk01.png"
                   alt="Logo SD Negeri Kapuk 01"
@@ -286,22 +286,22 @@
                 />
               </div>
               <div>
-                <p class="text-xs font-medium text-slate-500 leading-tight">Selamat Datang di</p>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight mt-0.5">Sistem Administrasi Digital</h2>
+                <p class="text-[11px] font-medium text-slate-500 leading-tight">Selamat Datang di</p>
+                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Sistem Administrasi Digital</h2>
               </div>
             </div>
 
-            <div class="mb-4 rounded-xl bg-amber-50/90 border border-amber-200/80 p-3 text-xs text-amber-900 flex items-start gap-2">
-              <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-              <span>Sebelum login, hanya modul <strong>Generator Soal</strong> yang dapat diakses.</span>
+            <div class="mb-3 rounded-xl bg-amber-50/90 border border-amber-200/80 p-2.5 text-[11px] text-amber-900 flex items-start gap-2">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+              <span>Sebelum login, hanya modul <strong>Absensi Siswa</strong> &amp; <strong>Generator Soal</strong> yang dapat diakses.</span>
             </div>
 
-            <form id="login-form" onsubmit="submitPortalLogin(event)" class="space-y-3.5">
+            <form id="login-form" onsubmit="submitPortalLogin(event)" class="space-y-3">
               <div>
-                <label for="login-username" class="block text-xs font-semibold text-slate-700 mb-1.5">Username / Email Akun</label>
+                <label for="login-username" class="block text-[11px] font-semibold text-slate-700 mb-1">Username / Email Akun</label>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
-                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
                   </span>
                   <input
                     type="text"
@@ -309,14 +309,14 @@
                     required
                     autocomplete="username"
                     placeholder="Contoh: admin.tu"
-                    class="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                    class="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
                   />
                 </div>
               </div>
 
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label for="login-pin" class="block text-xs font-semibold text-slate-700">PIN / Kata Sandi</label>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="login-pin" class="block text-[11px] font-semibold text-slate-700">PIN / Kata Sandi</label>
                   <button
                     type="button"
                     onclick="openChangePinModal()"
@@ -327,7 +327,7 @@
                 </div>
                 <div class="relative">
                   <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
-                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                   </span>
                   <input
                     type="password"
@@ -335,71 +335,71 @@
                     required
                     autocomplete="current-password"
                     placeholder="Masukkan PIN akses"
-                    class="w-full rounded-xl border border-slate-300 pl-9 pr-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                    class="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
                   />
                 </div>
               </div>
 
-              <p id="login-error-msg" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+              <p id="login-error-msg" class="hidden text-[11px] font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1.5"></p>
 
               <button
                 type="submit"
                 id="btn-login-submit"
-                class="w-full rounded-xl bg-gradient-to-r from-blue-700 to-slate-900 hover:from-blue-800 hover:to-slate-950 text-white font-semibold text-sm py-2.5 px-4 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full rounded-xl bg-gradient-to-r from-blue-700 to-slate-900 hover:from-blue-800 hover:to-slate-950 text-white font-semibold text-xs py-2.5 px-4 shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
                 <span>Masuk</span>
               </button>
             </form>
           </div>
 
           <!-- Profil Sesi Aktif -->
-          <div id="auth-profile-view" class="hidden pt-1">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div id="auth-profile-view" class="hidden pt-0.5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 Sesi Terotentikasi
               </span>
-              <span class="text-[11px] font-medium text-slate-400">SSO 12 Jam</span>
+              <span class="text-[10px] font-medium text-slate-400">SSO 12 Jam</span>
             </div>
 
-            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-900 text-white mb-4">
-              <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-check" class="w-6 h-6 text-sky-300"></i>
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-gradient-to-br from-slate-900 to-blue-900 text-white mb-3">
+              <div class="w-9 h-9 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5 text-sky-300"></i>
               </div>
               <div class="min-w-0">
-                <p id="sidebar-user-name" class="text-sm font-extrabold truncate">Nama Pengguna</p>
-                <p id="sidebar-user-username" class="text-xs text-sky-200 truncate">@username</p>
+                <p id="sidebar-user-name" class="text-xs font-extrabold truncate">Nama Pengguna</p>
+                <p id="sidebar-user-username" class="text-[11px] text-sky-200 truncate">@username</p>
               </div>
             </div>
 
-            <div class="space-y-2 text-xs mb-4">
-              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="space-y-1.5 text-[11px] mb-3">
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-slate-50 border border-slate-100">
                 <span class="text-slate-500">Peran Akses</span>
                 <span id="sidebar-user-role" class="font-bold text-slate-900 uppercase">ADMIN</span>
               </div>
-              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-slate-50 border border-slate-100">
                 <span class="text-slate-500">Masa Berlaku Sesi</span>
                 <span id="sidebar-session-expiry" class="font-semibold text-blue-700">12 Jam</span>
               </div>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <button
                 type="button"
                 onclick="openChangePinModal()"
-                class="w-full rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 border border-slate-200 hover:border-blue-300 font-semibold text-xs py-2.5 px-4 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-800 border border-slate-200 hover:border-blue-300 font-semibold text-[11px] py-2 px-3 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                 <span>Ganti PIN Akses</span>
               </button>
 
               <button
                 type="button"
                 onclick="logoutPortalSession()"
-                class="w-full rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-semibold text-xs py-2.5 px-4 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-semibold text-[11px] py-2 px-3 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                 <span>Keluar / Kunci Kembali Modul</span>
               </button>
             </div>
@@ -407,18 +407,18 @@
         </div>
 
         <!-- Panel Log Navigasi Modul -->
-        <div class="bg-white/95 backdrop-blur rounded-3xl p-5 border border-slate-200/80 shadow-sm">
-          <div class="flex items-center justify-between mb-3.5">
-            <div class="flex items-center gap-2">
-              <i data-lucide="history" class="w-4 h-4 text-blue-700"></i>
-              <h3 class="text-sm font-bold text-slate-900">Log Navigasi Modul</h3>
+        <div class="bg-white/95 backdrop-blur rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="history" class="w-3.5 h-3.5 text-blue-700"></i>
+              <h3 class="text-xs font-bold text-slate-900">Log Navigasi Modul</h3>
             </div>
-            <span class="text-[11px] font-medium text-slate-400">Sesi ini</span>
+            <span class="text-[10px] font-medium text-slate-400">Sesi ini</span>
           </div>
-          <ul id="activity-log" class="space-y-2 text-xs">
-            <li class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <span class="text-slate-700 font-medium">Generator Soal siap digunakan</span>
-              <span class="text-[11px] text-slate-400 shrink-0 ml-2">Baru saja</span>
+          <ul id="activity-log" class="space-y-1.5 text-[11px]">
+            <li class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
+              <span class="text-slate-700 font-medium">Absensi Siswa &amp; Generator Soal siap</span>
+              <span class="text-[10px] text-slate-400 shrink-0 ml-2">Baru saja</span>
             </li>
           </ul>
         </div>
@@ -428,7 +428,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 mt-2 border-t border-slate-200/80 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
     <p>&copy; <span id="year-now"></span> <strong>SD Negeri Kapuk 01</strong> — Digitalisasi Administrasi Sekolah.</p>
     <p>Kecamatan Cengkareng, Kota Administrasi Jakarta Barat</p>
   </footer>
@@ -492,15 +492,27 @@
     const MODULE_GROUPS = [
       {
         id: 'group-kepegawaian-kesiswaan',
-        title: 'Kepegawaian & Kesiswaan',
-        subtitle: 'Database induk peserta didik, mutasi, serta guru & tenaga kependidikan',
+        title: 'Kesiswaan dan Kepegawaian',
         accentBar: 'from-sky-500 to-blue-800',
-        isPublicGroup: false,
+        badgeType: 'mixed',
+        gridCols: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3',
         modules: [
+          {
+            key: 'absensi-siswa',
+            title: 'Absensi Siswa',
+            url: 'https://sdnkapuk01.github.io/absensi-siswa/',
+            icon: 'clipboard-check',
+            isPublic: true,
+            cardStyle: 'border-teal-300 bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 hover:border-teal-500',
+            iconStyle: 'from-teal-600 to-sky-700',
+            titleHover: 'group-hover:text-teal-800',
+            arrowHover: 'group-hover:text-teal-700',
+            footerBorder: 'border-teal-200/70',
+            actionClass: 'text-teal-800 group-hover:text-teal-900',
+          },
           {
             key: 'kesiswaan',
             title: 'Data Kesiswaan',
-            desc: 'Kelola biodata murid per rombel, surat mutasi masuk/keluar, serta pemindahan siswa ke tab PD_KELUAR.',
             url: 'https://sdnkapuk01.github.io/kesiswaan/',
             icon: 'users',
             cardStyle: 'border-blue-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-sky-50/80 hover:border-blue-500',
@@ -512,7 +524,6 @@
           {
             key: 'kepegawaian',
             title: 'Data Kepegawaian',
-            desc: 'Administrasi GTK, cetak Surat Tugas guru & tendik, serta penyusunan DUK format Folio (21 × 33 cm).',
             url: 'https://sdnkapuk01.github.io/kepegawaian/',
             icon: 'briefcase',
             cardStyle: 'border-emerald-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-emerald-50/80 hover:border-emerald-500',
@@ -526,14 +537,13 @@
       {
         id: 'group-persuratan',
         title: 'Persuratan',
-        subtitle: 'Buku agenda surat masuk dan agenda surat keluar sekolah',
         accentBar: 'from-rose-500 to-slate-800',
-        isPublicGroup: false,
+        badgeType: 'locked',
+        gridCols: 'grid-cols-1 sm:grid-cols-2',
         modules: [
           {
             key: 'surat-masuk',
             title: 'Agenda Surat Masuk',
-            desc: 'Registrasi Surat Masuk, SK, dan Peraturan beserta disposisi dan arsip digital dokumen masuk.',
             url: 'https://sdnkapuk01.github.io/surat-masuk/',
             icon: 'inbox',
             cardStyle: 'border-rose-200/80 bg-gradient-to-br from-rose-50/70 via-white to-slate-100/70 hover:border-rose-500',
@@ -545,7 +555,6 @@
           {
             key: 'surat-keluar',
             title: 'Agenda Surat Keluar',
-            desc: 'Registrasi Surat Tugas, Surat Umum (mutasi murid), dan penomoran resmi surat keluar sekolah.',
             url: 'https://sdnkapuk01.github.io/surat-keluar/',
             icon: 'send',
             cardStyle: 'border-indigo-200/80 bg-gradient-to-br from-[#FFFDF7] via-white to-blue-100/60 hover:border-blue-800',
@@ -559,14 +568,13 @@
       {
         id: 'group-generator-soal',
         title: 'Generator Soal',
-        subtitle: 'Perangkat penyusunan naskah Ulangan Harian dan Asesmen Sumatif sekolah',
         accentBar: 'from-amber-500 to-blue-800',
-        isPublicGroup: true,
+        badgeType: 'public',
+        gridCols: 'grid-cols-1 sm:grid-cols-2',
         modules: [
           {
             key: 'generator-soal',
             title: 'Generator Soal UH',
-            desc: 'Penyusunan naskah Ulangan Harian dan Tugas Kelas sesuai Kelas, Matpel, dan CP pada kertas Folio.',
             url: 'https://sdnkapuk01.github.io/generator-soal/',
             icon: 'file-text',
             isPublic: true,
@@ -580,7 +588,6 @@
           {
             key: 'generator-soal-sumatif',
             title: 'Generator Soal Sumatif',
-            desc: 'Penyusunan naskah Asesmen Sumatif Sekolah Dasar (ASSD) terstruktur sesuai kisi-kisi pada kertas Folio.',
             url: 'https://sdnkapuk01.github.io/generator-soal-assd/',
             icon: 'file-spreadsheet',
             isPublic: true,
@@ -626,50 +633,41 @@
       document.getElementById('live-date').textContent = dates.longDate;
       document.getElementById('year-now').textContent = dates.year;
 
-      // Render Kartu Statistik
+      // Render Kartu Statistik (Kompak)
       document.getElementById('stats-grid').innerHTML = STATS_CONFIG.map((item) => `
-        <div class="bg-white/95 backdrop-blur rounded-2xl p-4 ${item.border} border shadow-sm hover:shadow-md transition-shadow">
-          <div class="flex items-start justify-between gap-2">
+        <div class="bg-white/95 backdrop-blur rounded-xl px-3.5 py-2.5 ${item.border} border shadow-sm hover:shadow transition-shadow">
+          <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
-              <div class="flex items-baseline gap-1.5 mt-1">
-                <h2 id="${item.id}" class="text-2xl font-extrabold text-slate-900">—</h2>
-                <span class="text-[11px] font-semibold ${item.pill} px-2 py-0.5 rounded-full">${item.unit}</span>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">${item.label}</p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <h2 id="${item.id}" class="text-xl font-extrabold text-slate-900 leading-none">—</h2>
+                <span class="text-[10px] font-semibold ${item.pill} px-1.5 py-0.5 rounded-full">${item.unit}</span>
               </div>
               ${
                 item.useTodayDate
-                  ? `<p class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Data Per : <span class="font-semibold ${item.dateAccent}">${dates.shortDate}</span></p>`
-                  : `<p class="text-[11px] ${item.subClass} mt-1 whitespace-nowrap">${item.subtext}</p>`
+                  ? `<p class="text-[10px] text-slate-500 mt-1 whitespace-nowrap">Per : <span class="font-semibold ${item.dateAccent}">${dates.shortDate}</span></p>`
+                  : `<p class="text-[10px] ${item.subClass} mt-1 whitespace-nowrap">${item.subtext}</p>`
               }
             </div>
-            <div class="p-2 rounded-xl ${item.iconBox} shrink-0">
+            <div class="p-2 rounded-lg ${item.iconBox} shrink-0">
               <i data-lucide="${item.icon}" class="w-4 h-4"></i>
             </div>
           </div>
         </div>
       `).join('');
 
-      // Render Kelompok Modul
+      // Render Kelompok Modul (Kartu Pintasan Kompak Tanpa Sub-label)
       document.getElementById('module-groups-container').innerHTML = MODULE_GROUPS.map((group) => `
-        <div class="bg-white/90 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2.5 h-6 rounded-full bg-gradient-to-b ${group.accentBar}"></span>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">${group.title}</h2>
-                <p class="text-xs text-slate-500">${group.subtitle}</p>
-              </div>
+        <div class="bg-white/90 backdrop-blur rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-4 rounded-full bg-gradient-to-b ${group.accentBar}"></span>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">${group.title}</h2>
             </div>
-            <span data-group-badge="${group.id}" class="self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full ${
-              group.isPublicGroup
-                ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                : 'bg-slate-100 text-slate-600 border border-slate-200'
-            }">
-              ${group.isPublicGroup ? 'Terbuka Publik' : 'Terkunci (Login Diperlukan)'}
-            </span>
+            <span data-group-badge="${group.id}" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"></span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid ${group.gridCols} gap-2.5">
             ${group.modules.map((mod) => `
               <a
                 data-module="${mod.key}"
@@ -678,28 +676,25 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick="handleModuleLaunch(event, '${mod.title}', '${mod.key}')"
-                class="module-card group relative flex flex-col justify-between rounded-2xl p-5 border ${mod.cardStyle} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${
+                class="module-card group relative flex flex-col justify-between rounded-xl px-3.5 py-3 border ${mod.cardStyle} hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 ${
                   mod.isPublic ? '' : 'opacity-50 pointer-events-none grayscale select-none'
                 }"
               >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${mod.iconStyle} text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="${mod.icon}" class="w-5 h-5"></i>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${mod.iconStyle} text-white flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <i data-lucide="${mod.icon}" class="w-4 h-4"></i>
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="text-base font-bold text-slate-900 ${mod.titleHover} transition-colors">${mod.title}</h3>
-                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 ${mod.arrowHover} shrink-0"></i>
-                    </div>
-                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${mod.desc}</p>
+                  <div class="min-w-0 flex-1 flex items-center justify-between gap-1.5">
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 ${mod.titleHover} transition-colors leading-snug">${mod.title}</h3>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 ${mod.arrowHover} shrink-0"></i>
                   </div>
                 </div>
-                <div class="mt-4 pt-3 border-t ${mod.footerBorder || 'border-slate-200/70'} flex items-center justify-between text-xs">
+                <div class="mt-2.5 pt-2 border-t ${mod.footerBorder || 'border-slate-200/70'} flex items-center justify-between text-[11px]">
                   <span class="lock-status inline-flex items-center gap-1 ${mod.isPublic ? 'text-emerald-700 font-semibold' : 'text-slate-500 font-medium'}">
-                    <i data-lucide="${mod.isPublic ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i>
-                    <span>${mod.isPublic ? 'Bebas Akses' : 'Terkunci sebelum login'}</span>
+                    <i data-lucide="${mod.isPublic ? 'unlock' : 'lock'}" class="w-3 h-3"></i>
+                    <span>${mod.isPublic ? 'Bebas Akses' : 'Terkunci'}</span>
                   </span>
-                  <span class="font-semibold ${mod.actionClass || `text-slate-700 ${mod.actionHover}`}">Buka Aplikasi &rarr;</span>
+                  <span class="font-semibold ${mod.actionClass || `text-slate-700 ${mod.actionHover}`}">Buka &rarr;</span>
                 </div>
               </a>
             `).join('')}
@@ -709,8 +704,8 @@
 
       // Render Daftar SOP
       document.getElementById('sop-list').innerHTML = SOP_ITEMS.map((text) => `
-        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
+        <div class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0"></i>
           <p>${text}</p>
         </div>
       `).join('');
@@ -766,7 +761,7 @@
       const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
       const item = document.createElement('li');
-      item.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-50/70 border border-blue-100';
+      item.className = 'flex items-center justify-between gap-2 p-2 rounded-lg bg-blue-50/70 border border-blue-100';
 
       const textEl = document.createElement('span');
       textEl.className = 'text-slate-800 font-medium truncate';
@@ -777,7 +772,7 @@
       textEl.appendChild(strongEl);
 
       const timeEl = document.createElement('span');
-      timeEl.className = 'text-[11px] font-semibold text-blue-700 shrink-0';
+      timeEl.className = 'text-[10px] font-semibold text-blue-700 shrink-0';
       timeEl.textContent = `${timeStr} WIB`;
 
       item.append(textEl, timeEl);
@@ -801,7 +796,6 @@
       errorBox.classList.add('hidden');
       errorBox.textContent = '';
 
-      // Otomatis isi username jika pengguna sedang login atau sudah mengetik di form login
       const activeSession = getActiveSession();
       const typedUsername = document.getElementById('login-username').value.trim();
 
@@ -972,7 +966,7 @@
       }
       localStorage.removeItem(SESSION_STORAGE_KEY);
       applySessionUI(null);
-      showToast('Sesi Diakhiri', 'Modul administrasi dikunci kembali. Generator Soal tetap aktif.', 'info');
+      showToast('Sesi Diakhiri', 'Modul administrasi dikunci kembali. Absensi Siswa & Generator Soal tetap aktif.', 'info');
     }
 
     function setCardLockState(card, isUnlocked, lockedText = 'Terkunci') {
@@ -980,12 +974,12 @@
       if (isUnlocked) {
         card.classList.remove('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
         if (lockLabel) {
-          lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5 text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Aktif</span>';
+          lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3 h-3 text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Aktif</span>';
         }
       } else {
         card.classList.add('opacity-50', 'pointer-events-none', 'grayscale', 'select-none');
         if (lockLabel) {
-          lockLabel.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i> <span>${lockedText}</span>`;
+          lockLabel.innerHTML = `<i data-lucide="lock" class="w-3 h-3"></i> <span>${lockedText}</span>`;
         }
       }
     }
@@ -1032,7 +1026,7 @@
           const el = document.querySelector(`[data-group-badge="${groupId}"]`);
           if (el) {
             el.textContent = text;
-            el.className = `self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full border ${extraClass}`;
+            el.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${extraClass}`;
           }
         });
       };
@@ -1046,20 +1040,28 @@
         profileView.classList.add('hidden');
 
         updateGroupBadges(
-          'Terkunci (Login Diperlukan)',
+          'Absensi Publik • Data Induk Terkunci',
           'Terkunci (Login Diperlukan)',
           'Terbuka Publik',
           'bg-slate-100 text-slate-600 border-slate-200'
         );
+
+        const mixedBadge = document.querySelector('[data-group-badge="group-kepegawaian-kesiswaan"]');
+        if (mixedBadge) {
+          mixedBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200';
+        }
+
         const publicBadge = document.querySelector('[data-group-badge="group-generator-soal"]');
-        if (publicBadge) publicBadge.className = 'self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        if (publicBadge) {
+          publicBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        }
 
         cards.forEach((card) => {
           const isPublic = card.dataset.public === 'true';
-          setCardLockState(card, isPublic, 'Terkunci sebelum login');
+          setCardLockState(card, isPublic, 'Terkunci');
           if (isPublic) {
             const lockLabel = card.querySelector('.lock-status');
-            if (lockLabel) lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5"></i> <span>Bebas Akses</span>';
+            if (lockLabel) lockLabel.innerHTML = '<i data-lucide="unlock" class="w-3 h-3 text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Bebas Akses</span>';
           }
         });
 
@@ -1125,7 +1127,6 @@
     }
 
     async function loadLiveStatsFromSheets({ forceRefresh = false } = {}) {
-      // Tampilkan cache terakhir lebih dulu agar angka langsung muncul
       if (!forceRefresh) {
         try {
           const cached = JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null');
